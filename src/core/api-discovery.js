@@ -155,18 +155,24 @@ class ApiDiscovery {
       // Extract APIs matching the search
       const apis = await page.evaluate((searchType) => {
         /* global document */
+        const st = (searchType || '').toLowerCase();
         const links = Array.from(document.querySelectorAll('a, .api-item, .specification-item')).filter(element => {
-          const text = element.textContent.trim();
-          return text.includes(searchType) && text.includes('(R4)') && text.trim().length > 0;
+          const text = (element.textContent || '').trim();
+          const lower = text.toLowerCase();
+          return lower.includes(st) && lower.includes('(r4)') && text.length > 0;
         });
-        
-        return links.map(link => ({
-          name: link.textContent.trim(),
-          url: link.href || null,
-          category: link.textContent.trim().match(/\(([^)]+)\)\s*\(R4\)/)?.[1] || 'Unknown',
-          element: `${link.tagName}${link.className ? `.${link.className}` : ''}`,
-          isTarget: link.textContent.includes(searchType)
-        }));
+
+        return links.map(link => {
+          const text = (link.textContent || '').trim();
+          const lower = text.toLowerCase();
+          return {
+            name: text,
+            url: link.href || null,
+            category: (text.match(/\(([^)]+)\)\s*\(R4\)/)?.[1]) || 'Unknown',
+            element: `${link.tagName}${link.className ? `.${link.className}` : ''}`,
+            isTarget: lower.includes(st)
+          };
+        });
       }, apiType);
       
       this.logger.info(`Discovered ${apis.length} ${apiType} R4 APIs`);
@@ -226,10 +232,11 @@ class ApiDiscovery {
       // First try exact text match
       let targetElement = page.locator(`text="${apiName}"`);
       let count = await targetElement.count();
-      
-      if (count === 0 && !exactMatch) {
-        // Try partial match with regex
+
+      // If exact match not found, or exactMatch is false, try case-insensitive regex
+      if (count === 0) {
         const escapedName = apiName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        // Use case-insensitive regex to match various capitalization
         targetElement = page.locator(`text=/${escapedName}/i`);
         count = await targetElement.count();
       }

@@ -116,7 +116,12 @@ class FHIRCrawlerCLI {
       const apis = await this.apiDiscovery.discoverSpecificAPIs(searchTerm);
 
       // Find the exact API
-      const targetAPI = apis.find(api => api.name === apiName);
+      // Case-insensitive match: prefer exact-case match but fallback to case-insensitive
+      let targetAPI = apis.find(api => api.name === apiName);
+      if (!targetAPI) {
+        const lower = apiName.toLowerCase();
+        targetAPI = apis.find(api => (api.name || '').toLowerCase() === lower);
+      }
       
       if (!targetAPI) {
         console.log(`❌ API not found: "${apiName}"`);
@@ -131,7 +136,11 @@ class FHIRCrawlerCLI {
       console.log(`Category: ${targetAPI.category}`);
 
       // Find and click the API
-      const apiElement = await this.apiDiscovery.findSpecificAPI(apiName);
+      // Try to find element by the exact name, then try case-insensitive locator
+      let apiElement = await this.apiDiscovery.findSpecificAPI(apiName, true);
+      if (!apiElement) {
+        apiElement = await this.apiDiscovery.findSpecificAPI(apiName, false);
+      }
       
       if (!apiElement) {
         throw new Error(`Could not locate API element for: ${apiName}`);
@@ -272,7 +281,8 @@ class FHIRCrawlerCLI {
         // Match requested API names against discovered APIs
         const notFound = [];
         apisToProcess = requested.map(name => {
-          const match = discoveredApis.find(a => a.name === name);
+          const lower = name.toLowerCase();
+          const match = discoveredApis.find(a => (a.name || '').toLowerCase() === lower);
           if (!match) notFound.push(name);
           return match || { name };
         });
