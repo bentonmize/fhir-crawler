@@ -1,0 +1,71 @@
+{
+  "name": "fhir-crawler",
+  "version": "1.0.0",
+  "description": "A web scraper that extracts FHIR API specifications from Epic's sandbox and generates PDF documentation",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node cli.js",
+    "discover": "node cli.js discover",
+    "scrape": "node cli.js scrape",
+    "batch": "node cli.js batch",
+    "dev": "nodemon src/index.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src/ cli.js",
+    "lint:fix": "eslint src/ cli.js --fix",
+    "format": "prettier --write src/ cli.js",
+    "clean": "rimraf output/",
+    "docs": "jsdoc -c jsdoc.config.json"
+  },
+  "bin": {
+    "fhir-crawler": "./cli.js"
+  },
+  "files": [
+    "cli.js",
+    "src/**",
+    "README.md"
+  ],
+  "preferGlobal": true,
+  "keywords": [
+    "fhir",
+    "api",
+    "documentation",
+    "scraper",
+    "pdf",
+    "epic",
+    "healthcare"
+  ],
+  "author": "FHIR Crawler Team",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^11.1.0",
+    "fs-extra": "^11.3.2",
+    "joi": "^17.9.2",
+    "playwright": "^1.39.0",
+    "winston": "^3.10.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.8",
+    "eslint": "^8.52.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-node": "^11.1.0",
+    "jest": "^29.7.0",
+    "jsdoc": "^4.0.2",
+    "nodemon": "^3.0.1",
+    "prettier": "^3.0.3",
+    "rimraf": "^5.0.5"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/fhir-crawler.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/fhir-crawler/issues"
+  },
+  "homepage": "https://github.com/your-org/fhir-crawler#readme"
+}

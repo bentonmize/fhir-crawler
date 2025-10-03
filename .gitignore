@@ -15,15 +15,63 @@ Thumbs.db
 *.swo
 *~
 
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Output directories
+output/
+*.pdf
+*.png
+
 # Logs
-logs
+logs/
 *.log
 
 # Runtime data
-pids
+pids/
 *.pid
 *.seed
 *.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+.nyc_output
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+.tmp
+
+# Test files
+test-*.js
+debug-*.js
+example.js
 
 # Temporary files
 tmp/
@@ -38,7 +86,7 @@ temp/
 
 # Add language-specific ignores as needed
 # For example:
-# node_modules/     # Node.js
+node_modules/
 # __pycache__/      # Python
 # target/           # Java/Rust
 # bin/              # Go
